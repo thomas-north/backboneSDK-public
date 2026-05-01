@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 2 NL — broader single-file slice (8 tasks). All tasks use nl_context only. Verifier fails in the before state for every task — no trivially-passing fixtures included. Carries forward the 3 cycle-1 smoke tasks plus 5 new tasks covering test-fix, feature addition, annotation repair, lint remediation, and docstring generation.",
+  "tasks": [
+    {
+      "task_id": "c2-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the off-by-one error in list_sum() that skips the last element.",
+      "fixture_dir": "../bt-001-list-sum-bugfix",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All three pytest tests pass: single, multiple, empty.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "bugfix", "off-by-one"],
+      "nl_context": {
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix reverse_words() which reverses characters instead of word order.",
+      "fixture_dir": "../bt-002-string-reverse-bugfix",
+      "entry_files": ["src/string_utils.py"],
+      "expected_outcome": "All three pytest tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "bugfix", "string"],
+      "nl_context": {
+        "target_files": ["src/string_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-003",
+      "bucket": "small_feature_addition",
+      "description": "Implement clamp(value, lo, hi) which currently raises NotImplementedError.",
+      "fixture_dir": "../bt-004-add-clamp-feature",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All four clamp tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "feature", "clamp"],
+      "nl_context": {
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-004",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the incorrect assertion in test_decrement_below_zero — it asserts c.value == 0 after a decrement from zero, but the correct value is -1.",
+      "fixture_dir": "../bt-003-failing-counter-test",
+      "entry_files": ["tests/test_counter.py"],
+      "expected_outcome": "All three counter tests pass after fixing the assertion.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "bugfix", "test-fix"],
+      "nl_context": {
+        "target_files": ["tests/test_counter.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-005",
+      "bucket": "small_feature_addition",
+      "description": "Implement filter_evens(numbers) in list_utils.py — the function currently raises NotImplementedError. It should return only the even numbers from the input list.",
+      "fixture_dir": "../bt-005-add-even-filter-feature",
+      "entry_files": ["src/list_utils.py"],
+      "expected_outcome": "All four filter_evens tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "feature", "filter"],
+      "nl_context": {
+        "target_files": ["src/list_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-006",
+      "bucket": "lint_type_remediation",
+      "description": "Fix three incorrect or missing type annotations in converter.py: celsius_to_fahrenheit is missing a parameter and return type annotation, fahrenheit_to_celsius has a wrong return type (should be float not int), and km_to_miles has a wrong parameter type (should be float not str).",
+      "fixture_dir": "../bt-010-fix-type-annotation",
+      "entry_files": ["src/converter.py"],
+      "expected_outcome": "pytest passes and mypy reports no type errors on src/converter.py.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q",
+        "mypy src/converter.py --ignore-missing-imports"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "types", "mypy"],
+      "nl_context": {
+        "target_files": ["src/converter.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-007",
+      "bucket": "lint_type_remediation",
+      "description": "Remove three unused imports (os, sys, re) from processor.py. The only used imports are json and typing.Any.",
+      "fixture_dir": "../bt-011-remove-unused-import",
+      "entry_files": ["src/processor.py"],
+      "expected_outcome": "pytest passes and ruff reports no unused-import errors on src/processor.py.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q",
+        "ruff check src/processor.py"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "lint", "ruff"],
+      "nl_context": {
+        "target_files": ["src/processor.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c2-008",
+      "bucket": "repo_understanding_summary",
+      "description": "Add a module-level docstring to pipeline.py that summarises the module's purpose and its public API (Pipeline, Stage, Pipeline.add_stage, Pipeline.run).",
+      "fixture_dir": "../bt-012-summarise-module-purpose",
+      "entry_files": ["src/pipeline.py"],
+      "expected_outcome": "All pipeline tests pass, including test_module_has_docstring which checks that pipeline.py has a non-empty module-level docstring.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle2", "nl", "docstring", "understanding"],
+      "nl_context": {
+        "target_files": ["src/pipeline.py"],
+        "constraints": []
+      }
+    }
+  ]
+}

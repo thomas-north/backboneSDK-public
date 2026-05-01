@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Cycle 6 bridge slice — repo-derived whole-fixture NL tasks sourced from historical CPython bug-fix commits.",
+  "tasks": [
+    {
+      "task_id": "c6-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix argparse metavar formatting so parentheses in add_argument() metavar text are preserved.",
+      "fixture_dir": "bt-c6-001-argparse-metavar",
+      "entry_files": ["lib/argparse.py", "lib/formatter.py"],
+      "expected_outcome": "The argparse test passes and metavar text keeps the expected parentheses.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "argparse"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "9a478be1a4",
+        "source_summary": "gh-101979: argparse: fix a bug where parentheses in metavar argument of add_argument() were dropped (#102318)",
+        "edit_file_count": 2
+      }
+    },
+    {
+      "task_id": "c6-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix pathlib PurePath.match so an empty path is handled consistently.",
+      "fixture_dir": "bt-c6-002-pathlib-empty-match",
+      "entry_files": ["lib/pathlib.py", "lib/matchers.py"],
+      "expected_outcome": "The pathlib test passes and empty-path matching behaves consistently.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "pathlib"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "b4efdf8cda",
+        "source_summary": "GH-106330: Fix matching of empty path in `pathlib.PurePath.match()` (GH-106331)",
+        "edit_file_count": 2
+      }
+    },
+    {
+      "task_id": "c6-003",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix pathlib Path construction so ignored **kwargs do not break suffix handling.",
+      "fixture_dir": "bt-c6-003-pathlib-kwargs",
+      "entry_files": ["lib/pathlib.py", "lib/builder.py"],
+      "expected_outcome": "The pathlib test passes and suffix handling remains correct when **kwargs are ignored.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "pathlib"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "080cb27829",
+        "source_summary": "gh-74033: Fix bug when Path takes and ignores **kwargs (GH-19632)",
+        "edit_file_count": 2
+      }
+    },
+    {
+      "task_id": "c6-004",
+      "bucket": "failing_test_bugfix",
+      "description": "Add strict pathlib relative_to handling so one-part and multi-part inputs are distinguished correctly.",
+      "fixture_dir": "bt-c6-004-pathlib-relative-to",
+      "entry_files": ["lib/pathlib.py", "lib/relative.py"],
+      "expected_outcome": "The pathlib test passes and strict relative path handling is correct.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "pathlib"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "e089f23bbb",
+        "source_summary": "gh-84538: add strict argument to pathlib.PurePath.relative_to (GH-19813)",
+        "edit_file_count": 2
+      }
+    },
+    {
+      "task_id": "c6-005",
+      "bucket": "failing_test_bugfix",
+      "description": "Simplify argparse usage formatting without dropping the expected usage line.",
+      "fixture_dir": "bt-c6-005-argparse-usage",
+      "entry_files": ["lib/argparse.py", "lib/usage.py"],
+      "expected_outcome": "The argparse test passes and the help text keeps the expected usage line.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "argparse"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "de1428f8c2",
+        "source_summary": "gh-62090: Simplify argparse usage formatting (GH-105039)",
+        "edit_file_count": 2
+      }
+    },
+    {
+      "task_id": "c6-006",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix statistics mean and stdev properties so both values are reported in the right order.",
+      "fixture_dir": "bt-c6-006-normaldist-properties",
+      "entry_files": ["lib/statistics.py", "lib/descriptive.py"],
+      "expected_outcome": "The statistics test passes and both values appear in the expected order.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle6", "bridge", "cpython", "statistics"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      },
+      "provenance": {
+        "source_repo": "python/cpython",
+        "source_commit": "9e456bc70e",
+        "source_summary": "bpo-36018: Add properties for mean and stdev (GH-12022)",
+        "edit_file_count": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "_meta": {
+    "description": "First-pass BackboneSDK bridge candidate subset for SWE-bench Lite",
+    "benchmark": "SWE-bench Lite",
+    "benchmark_source": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite",
+    "total_lite_instances": 300,
+    "selection_date": "2026-04-08",
+    "backbone_version": "Cycle 6G (qwen2.5-coder:14b default writer)",
+    "note": "Instance details sourced from HuggingFace dataset metadata and community analysis. Specific patch details should be verified by loading the live dataset before running. This file defines the candidate selection contract, not a runnable harness."
+  },
+  "selection_criteria": {
+    "language": "Python only",
+    "max_edit_files": 4,
+    "preferred_edit_files": "1-2",
+    "task_type": "bugfix preferred over feature addition",
+    "test_signal": "deterministic pytest signal required (FAIL_TO_PASS tests present)",
+    "env_setup": "avoid heavy Docker-only, external services, or system-level dependencies",
+    "repo_preference": ["sympy", "requests", "flask", "pytest-dev"],
+    "excluded_repos": ["django", "scikit-learn", "astropy"],
+    "excluded_reasons": {
+      "django": "large framework, complex env, broad repo context required",
+      "scikit-learn": "ML library with C extensions, complex build chain",
+      "astropy": "known flaky env setup, domain-specific knowledge required"
+    }
+  },
+  "candidates": [
+    {
+      "instance_id": "sympy__sympy-20590",
+      "repo": "sympy/sympy",
+      "task_summary": "Fix incorrect result in symbolic expression evaluation — targeted logic patch in core symbolic computation module.",
+      "why_fair_fit": "sympy is pure Python with no system dependencies. This instance is among the most frequently cited in SWE-bench validation studies and represents the single-file targeted-logic-fix pattern that BackboneSDK's writer path handles best.",
+      "key_risks": [
+        "sympy codebase is large; whole-fixture file selector must navigate many modules",
+        "symbolic computation bugs can require deep understanding of algebraic invariants"
+      ],
+      "estimated_edit_scope": "1 file",
+      "backbone_assessment": "credible shot — single-file, pure-Python, deterministic test signal",
+      "env_complexity": "low — pip install sympy, no system deps",
+      "source": "frequently cited in SWE-bench validation and community analysis"
+    },
+    {
+      "instance_id": "sympy__sympy-15599",
+      "repo": "sympy/sympy",
+      "task_summary": "Fix in symbolic expression simplification — incorrect canonical form produced by simplify/expand logic.",
+      "why_fair_fit": "Same repo advantages as above. Simplification bugs in sympy are typically confined to one module (simplify.py or related). Targeted bugfix with clear FAIL_TO_PASS signal.",
+      "key_risks": [
+        "May require understanding of rewrite rules and expression tree transformations",
+        "Test may exercise edge cases that the writer doesn't reconstruct faithfully"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot — small edit footprint, deterministic test",
+      "env_complexity": "low",
+      "source": "cited in SWE-bench Lite documentation examples"
+    },
+    {
+      "instance_id": "sympy__sympy-22914",
+      "repo": "sympy/sympy",
+      "task_summary": "Fix incorrect behavior in a specific symbolic operation — targeted patch to core evaluation logic.",
+      "why_fair_fit": "Part of the sympy cluster in SWE-bench Lite. Pure Python, targeted, typical 1-2 file fix. The repair-loop has shown it can recover from first-attempt failures on similar tasks.",
+      "key_risks": [
+        "sympy has many interdependent modules; planner must select the right one",
+        "Symbolic bugs sometimes require multi-step reasoning about algebraic properties"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot with repair",
+      "env_complexity": "low",
+      "source": "identified in SWE-bench Lite community analysis"
+    },
+    {
+      "instance_id": "psf__requests-3362",
+      "repo": "psf/requests",
+      "task_summary": "Fix in HTTP request handling — targeted patch to session, auth, or header logic.",
+      "why_fair_fit": "requests is a minimal pure-Python HTTP library with very few dependencies. The codebase is small and well-structured (models.py, sessions.py, auth.py, utils.py). Most requests bugs are 1-2 file fixes. Low env complexity — no system deps beyond urllib3.",
+      "key_risks": [
+        "Some requests bugs require understanding HTTP protocol subtleties",
+        "Test setup may require mock HTTP servers (responses library); if so, env is slightly heavier"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot — small repo, well-structured, low env complexity",
+      "env_complexity": "low to medium — pip install requests, possible mock-http test dep",
+      "source": "identified in SWE-bench Lite dataset metadata"
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3190",
+      "repo": "mwaskom/seaborn",
+      "task_summary": "Fix in statistical visualization logic — targeted patch to plot construction or data handling.",
+      "why_fair_fit": "seaborn is a medium-sized Python library with a focused scope. This instance appears in SWE-bench Lite with a small edit footprint. seaborn bugs are typically in data transformation or axis logic — tractable for targeted synthesis.",
+      "key_risks": [
+        "seaborn tests may require matplotlib figure rendering; headless env needed",
+        "Visual output bugs can have loose test assertions that don't fully validate the fix"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "likely credible — small edit scope, but headless rendering dep adds env risk",
+      "env_complexity": "medium — matplotlib + seaborn install, headless display for tests",
+      "source": "identified in SWE-bench Lite dataset metadata"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "repo": "pytest-dev/pytest",
+      "task_summary": "Fix in pytest collection, reporting, or fixture handling — targeted bugfix in test framework internals.",
+      "why_fair_fit": "pytest is a well-structured testing framework. Bugs are typically confined to a single subsystem (collection, fixtures, reporting). The codebase is readable and modular. Environment setup is simple — pytest tests itself.",
+      "key_risks": [
+        "pytest bugs often involve subtle interaction between plugins and core",
+        "The writer must produce a patch that respects internal plugin APIs"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot — self-contained, good test coverage, low env complexity",
+      "env_complexity": "low — pip install pytest, no system deps",
+      "source": "pytest-dev instances appear in SWE-bench Lite; specific ID pending dataset verification"
+    },
+    {
+      "instance_id": "pallets__flask-2551",
+      "repo": "pallets/flask",
+      "task_summary": "Fix in Flask routing, context, or request handling — targeted patch to core application logic.",
+      "why_fair_fit": "Flask is one of the smallest repos in SWE-bench Lite. The codebase is compact and well-organized. Flask bugs are almost always confined to 1-2 files (app.py, ctx.py, routing). Very low env complexity.",
+      "key_risks": [
+        "Flask has only a small number of instances in Lite (~3); this specific ID needs verification",
+        "Some Flask bugs require understanding Werkzeug internals (an additional dep)"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot if instance is confirmed in Lite — smallest well-structured repo",
+      "env_complexity": "low — pip install flask, Werkzeug is co-installed",
+      "source": "flask instances appear in SWE-bench Lite; specific ID pending dataset verification"
+    },
+    {
+      "instance_id": "sympy__sympy-13878",
+      "repo": "sympy/sympy",
+      "task_summary": "Fix in matrix or combinatorics module — targeted logic patch with clear test regression.",
+      "why_fair_fit": "sympy matrix/combinatorics bugs are typically self-contained within one module. This instance is cited in community analysis as part of the tractable sympy cluster. Pure Python, deterministic test, low env complexity.",
+      "key_risks": [
+        "Matrix logic bugs can involve subtle numerical or symbolic edge cases",
+        "Planner must select the correct module from sympy's large file tree"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "backbone_assessment": "credible shot with repair",
+      "env_complexity": "low",
+      "source": "cited in SWE-bench Lite community analysis"
+    }
+  ],
+  "not_selected": [
+    {
+      "repo": "django/django",
+      "reason": "large framework requiring broad repo context, complex ORM/migration understanding, and heavy env setup"
+    },
+    {
+      "repo": "scikit-learn/scikit-learn",
+      "reason": "C extension build chain required, ML algorithm bugs need deep domain knowledge, complex env"
+    },
+    {
+      "repo": "astropy/astropy",
+      "reason": "known flaky environment setup in SWE-bench, astronomy domain knowledge required"
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "reason": "C extension rendering pipeline, headless display required, visual output validation is loose"
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "reason": "documentation rendering bugs are hard to test deterministically; output is text/HTML with fuzzy assertions"
+    },
+    {
+      "repo": "pydata/xarray",
+      "reason": "complex labeled array semantics, numpy/dask dependencies, domain expertise required"
+    }
+  ]
+}

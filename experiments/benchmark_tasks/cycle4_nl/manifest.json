@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 4 NL — first whole-fixture discovery slice (4 tasks). All tasks use nl_context with discovery_mode=whole_fixture and empty target_files. The planner must enumerate the fixture and select the relevant files without being told which files to edit. Each fixture contains 5 Python files: exactly 2 require edits; 2 are plausible distractors; 1 is the test file. Fixing only one of the two edit-required files leaves at least one test still failing. This is not evidence of general-purpose coding capability.",
+  "tasks": [
+    {
+      "task_id": "c4-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two coordinated bugs in the inventory tracker: add_item() in inventory.py subtracts qty instead of adding it, and get_stock() in store.py returns -1 for unknown items instead of 0. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c4-001-inventory-tracker",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_restock_positive, test_restock_accumulates, test_get_empty.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle4", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c4-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the text pipeline: count_words() in tokenizer.py returns len(text) (character count) instead of the word count, and summarize() in pipeline.py uses len(text) for chars instead of len(text.replace(' ', '')) (non-space character count). Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c4-002-text-pipeline",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_word_count, test_char_count, test_both_fields.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle4", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c4-003",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the scoreboard system: average() in scorer.py adds 1 to the result (off-by-one), and top_n() in leaderboard.py sorts players in ascending order instead of descending. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c4-003-scoreboard",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_average, test_top_n_order, test_top_1.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle4", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c4-004",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the event system: pop() in event_queue.py returns the last item (LIFO) instead of the first (FIFO), and dispatch() in dispatcher.py checks event.get('type') for routing but the field is named 'kind'. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c4-004-event-queue",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_fifo_order, test_dispatch_alert, test_dispatch_info.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle4", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 3 NL — first multi-file slice (4 tasks). All tasks use nl_context only. Each task requires edits to exactly 2 files; verifier fails in the before state for every task. Fixing either file alone leaves at least one test still failing.",
+  "tasks": [
+    {
+      "task_id": "c3-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two coordinated bugs: multiply() in math_ops.py returns a+b instead of a*b, and compound() in calculator.py adds a+b+c directly instead of calling multiply then add. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c3-001-calculator-bugfix",
+      "entry_files": ["src/math_ops.py", "src/calculator.py"],
+      "expected_outcome": "All four pytest tests pass: test_add, test_multiply, test_compound, test_compound_larger.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle3", "nl", "multi-file", "bugfix", "cross-module"],
+      "nl_context": {
+        "target_files": ["src/math_ops.py", "src/calculator.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c3-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two coordinated errors: title_case() in string_ops.py uses s.upper() instead of s.title(), and the test_mixed assertion in test_string_ops.py expects 'FOO BAR' but the correct value is 'Foo Bar'. Both files must be corrected for all three tests to pass.",
+      "fixture_dir": "../bt-c3-002-title-case-impl-test",
+      "entry_files": ["src/string_ops.py", "tests/test_string_ops.py"],
+      "expected_outcome": "All three pytest tests pass: test_basic, test_single, test_mixed.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle3", "nl", "multi-file", "bugfix", "impl-and-test"],
+      "nl_context": {
+        "target_files": ["src/string_ops.py", "tests/test_string_ops.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c3-003",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two coordinated bugs in a cross-module pair: is_valid_score() in validator.py always returns True instead of checking the [0, 100] range, and get_grade() in grade_calculator.py uses threshold 95 for grade A instead of 90. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c3-003-grade-calculator",
+      "entry_files": ["src/validator.py", "src/grade_calculator.py"],
+      "expected_outcome": "All six pytest tests pass: test_invalid_score, test_invalid_score_over, test_grade_a, test_grade_b, test_grade_c, test_grade_f.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle3", "nl", "multi-file", "bugfix", "cross-module"],
+      "nl_context": {
+        "target_files": ["src/validator.py", "src/grade_calculator.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c3-004",
+      "bucket": "small_feature_addition",
+      "description": "Fix two coordinated bugs in a config/client pair: get_timeout() in config.py returns None instead of 30 and get_retries() raises NotImplementedError instead of returning 3; make_request() in client.py multiplies the timeout by 1000 (converting to ms) when it should use seconds directly. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c3-004-config-client",
+      "entry_files": ["src/config.py", "src/client.py"],
+      "expected_outcome": "All three pytest tests pass: test_timeout (result==30), test_retries (result==3), test_url.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle3", "nl", "multi-file", "feature", "config-client"],
+      "nl_context": {
+        "target_files": ["src/config.py", "src/client.py"],
+        "constraints": []
+      }
+    }
+  ]
+}

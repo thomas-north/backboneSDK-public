@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "description": "BackboneSDK SWE-bench Lite 3-instance pilot — completed official run after psf__requests-3362 resolved",
+    "benchmark": "SWE-bench Lite",
+    "benchmark_source": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite",
+    "total_lite_instances": 300,
+    "selection_date": "2026-04-09",
+    "backbone_version": "Cycle 6G (qwen2.5-coder:14b default writer)",
+    "prior_resolved": "psf__requests-3362 (officially resolved under Docker harness, 2026-04-09)",
+    "status": "pilot complete",
+    "note": "Each instance ID was verified against the live dataset before running. Verification and outcome notes are included per instance. This file records the completed pilot selection and result contract."
+  },
+  "pilot_instances": [
+    {
+      "instance_id": "sympy__sympy-20590",
+      "repo": "sympy/sympy",
+      "task_summary": "Fix incorrect result in symbolic expression evaluation — targeted logic patch in core symbolic computation module.",
+      "why_selected": "Most frequently cited tractable sympy instance in SWE-bench community analysis. Single-file edit scope matches BackboneSDK's section-level synthesis path. Pure Python, no system deps, deterministic FAIL_TO_PASS signal.",
+      "key_risks": [
+        "sympy codebase is large (~600 Python files); model-backed selector must converge to the correct module without oracle hint",
+        "Symbolic computation bugs may require understanding of algebraic invariants that the 14b writer handles less reliably than simple logic bugs"
+      ],
+      "estimated_edit_scope": "1 file",
+      "env_complexity": "low — pip install sympy, no system deps",
+      "expected_backbone_fit": "credible shot — single-file, pure-Python, deterministic test, well-defined FAIL_TO_PASS",
+      "verification_note": "Verified present in the live Lite split before the pilot run.",
+      "official_outcome": "error",
+      "result_note": "Official image build failed; `setup_repo.sh` exited 128."
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7168",
+      "repo": "pytest-dev/pytest",
+      "task_summary": "Fix in pytest collection, reporting, or fixture handling — targeted bugfix in test framework internals.",
+      "why_selected": "Different repo from sympy, self-contained test framework, and a good check that the bridge is not overfit to one codebase style.",
+      "key_risks": [
+        "Boundary over-selection can pull in test or config files instead of the underlying source module",
+        "FAIL_TO_PASS test may exercise internal pytest machinery that looks different from the bug's surface description"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "env_complexity": "low — pip install pytest, no system deps",
+      "expected_backbone_fit": "credible shot — self-contained, good test coverage, low env complexity",
+      "verification_note": "Verified present in the live Lite split before the pilot run.",
+      "official_outcome": "unresolved",
+      "result_note": "Semantic miss; likely boundary over-selection."
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3190",
+      "repo": "mwaskom/seaborn",
+      "task_summary": "Fix in seaborn scaling or data-path logic — targeted bugfix in a core plotting module.",
+      "why_selected": "Adds a third repo and a different bug shape after sympy and pytest, while still staying within the verified candidate subset.",
+      "key_risks": [
+        "Visual/data-path bugs can be more sensitive to exact file/block selection than pure logic issues",
+        "Matplotlib-adjacent behavior can make semantic correctness harder than simple control-flow fixes"
+      ],
+      "estimated_edit_scope": "1-2 files",
+      "env_complexity": "medium",
+      "expected_backbone_fit": "credible shot — more complex than sympy/pytest but still tractable",
+      "verification_note": "Verified present in the live Lite split before the pilot run.",
+      "official_outcome": "unresolved",
+      "result_note": "Semantic miss on the correct file/block."
+    }
+  ],
+  "not_in_pilot": [
+    {
+      "instance_id": "sympy__sympy-22914",
+      "reason": "Not used in the completed pilot."
+    },
+    {
+      "instance_id": "sympy__sympy-13878",
+      "reason": "Not used in the completed pilot."
+    },
+    {
+      "instance_id": "sympy__sympy-15599",
+      "reason": "Not used in the completed pilot; originally planned candidate IDs changed after live dataset verification."
+    },
+    {
+      "instance_id": "pallets__flask-2551",
+      "reason": "Not used in the completed pilot; not present in the verified live Lite subset."
+    },
+    {
+      "instance_id": "psf__requests-3362",
+      "reason": "Already officially resolved (2026-04-09). Excluded from pilot — result already recorded."
+    }
+  ]
+}

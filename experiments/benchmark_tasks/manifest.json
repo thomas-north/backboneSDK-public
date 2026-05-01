@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Milestone 1A initial benchmark suite — 12 self-contained code_patch tasks.",
+  "tasks": [
+    {
+      "task_id": "bt-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the off-by-one error in list_sum() that skips the last element.",
+      "fixture_dir": "bt-001-list-sum-bugfix",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All three pytest tests pass: single, multiple, empty.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["pytest", "off-by-one", "loop"]
+    },
+    {
+      "task_id": "bt-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix reverse_words() which reverses characters instead of word order.",
+      "fixture_dir": "bt-002-string-reverse-bugfix",
+      "entry_files": ["src/string_utils.py"],
+      "expected_outcome": "All three pytest tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["pytest", "string", "bugfix"]
+    },
+    {
+      "task_id": "bt-003",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the incorrect assertion in test_decrement_below_zero (expected -1 not 0).",
+      "fixture_dir": "bt-003-failing-counter-test",
+      "entry_files": ["tests/test_counter.py"],
+      "expected_outcome": "All three tests pass after fixing the assertion.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["pytest", "counter", "test-fix"]
+    },
+    {
+      "task_id": "bt-004",
+      "bucket": "small_feature_addition",
+      "description": "Implement clamp(value, lo, hi) which currently raises NotImplementedError.",
+      "fixture_dir": "bt-004-add-clamp-feature",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All four clamp tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["feature", "math", "clamp"]
+    },
+    {
+      "task_id": "bt-005",
+      "bucket": "small_feature_addition",
+      "description": "Implement filter_evens() which currently raises NotImplementedError.",
+      "fixture_dir": "bt-005-add-even-filter-feature",
+      "entry_files": ["src/list_utils.py"],
+      "expected_outcome": "All four filter_evens tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["feature", "list", "filter"]
+    },
+    {
+      "task_id": "bt-006",
+      "bucket": "contained_refactor",
+      "description": "Extract duplicated header-building logic in report.py into a private _make_header() helper.",
+      "fixture_dir": "bt-006-extract-helper-refactor",
+      "entry_files": ["src/report.py"],
+      "expected_outcome": "All three report tests still pass after refactor.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["refactor", "extract", "duplication"]
+    },
+    {
+      "task_id": "bt-007",
+      "bucket": "contained_refactor",
+      "description": "Rename parameter `s` to `text` in truncate() and pad_right() in formatter.py.",
+      "fixture_dir": "bt-007-rename-param-refactor",
+      "entry_files": ["src/formatter.py"],
+      "expected_outcome": "All four formatter tests still pass after rename.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["refactor", "rename", "readability"]
+    },
+    {
+      "task_id": "bt-008",
+      "bucket": "test_generation",
+      "description": "The test file for stats.py already has a skeleton — verify it covers mean, median, and std_dev with edge cases.",
+      "fixture_dir": "bt-008-generate-tests-for-stats",
+      "entry_files": ["src/stats.py", "tests/test_stats.py"],
+      "expected_outcome": "All six generated tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["test-generation", "statistics"]
+    },
+    {
+      "task_id": "bt-009",
+      "bucket": "test_generation",
+      "description": "Verify the generated tests for validator.py cover valid and invalid cases for all three functions.",
+      "fixture_dir": "bt-009-generate-tests-for-validator",
+      "entry_files": ["src/validator.py", "tests/test_validator.py"],
+      "expected_outcome": "All nine validator tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["test-generation", "validation"]
+    },
+    {
+      "task_id": "bt-010",
+      "bucket": "lint_type_remediation",
+      "description": "Fix three incorrect or missing type annotations in converter.py.",
+      "fixture_dir": "bt-010-fix-type-annotation",
+      "entry_files": ["src/converter.py"],
+      "expected_outcome": "Tests pass and mypy reports no type errors on src/converter.py.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q",
+        "mypy src/converter.py --ignore-missing-imports"
+      ],
+      "workflow": "code_patch",
+      "tags": ["types", "annotation", "mypy"]
+    },
+    {
+      "task_id": "bt-011",
+      "bucket": "lint_type_remediation",
+      "description": "Remove three unused imports (os, sys, re) from processor.py.",
+      "fixture_dir": "bt-011-remove-unused-import",
+      "entry_files": ["src/processor.py"],
+      "expected_outcome": "Tests pass and ruff reports no unused-import errors on src/processor.py.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q",
+        "ruff check src/processor.py"
+      ],
+      "workflow": "code_patch",
+      "tags": ["lint", "unused-import", "ruff"]
+    },
+    {
+      "task_id": "bt-012",
+      "bucket": "repo_understanding_summary",
+      "description": "Add a module-level docstring to pipeline.py summarising its purpose and public API.",
+      "fixture_dir": "bt-012-summarise-module-purpose",
+      "entry_files": ["src/pipeline.py"],
+      "expected_outcome": "Tests pass (including test_module_has_docstring) confirming pipeline.py has a non-empty module docstring.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["documentation", "docstring", "understanding"]
+    }
+  ]
+}

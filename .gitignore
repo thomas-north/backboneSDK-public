@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.env
+.env.*
+!.env.example
+.prose/
+.pytest_cache/
+logs/
+PLAN.md
+AGENT.md
+CLAUDE.md
+skills/
+.DS_Store
+
+# Generated benchmark output — not tracked
+experiments/reports/
+# Pattern memory store — accumulates across runs, not tracked
+experiments/memory/
+# Stale fixture logs (written by older runner versions; new runner uses reports/)
+experiments/benchmark_tasks/*/logs/
+# SWE-bench harness evaluation reports (written to repo root by official harness)
+BackboneSDK__*.json

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 1 NL smoke slice — same 3 tasks as the bounded slice, expressed with nl_context so the benchmark harness can run the natural-language path in a separate manifest.",
+  "tasks": [
+    {
+      "task_id": "c1-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the off-by-one error in list_sum() that skips the last element.",
+      "fixture_dir": "../bt-001-list-sum-bugfix",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All three pytest tests pass: single, multiple, empty.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "nl", "pytest", "off-by-one"],
+      "nl_context": {
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c1-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix reverse_words() which reverses characters instead of word order.",
+      "fixture_dir": "../bt-002-string-reverse-bugfix",
+      "entry_files": ["src/string_utils.py"],
+      "expected_outcome": "All three pytest tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "nl", "pytest", "string"],
+      "nl_context": {
+        "target_files": ["src/string_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c1-003",
+      "bucket": "small_feature_addition",
+      "description": "Implement clamp(value, lo, hi) which currently raises NotImplementedError.",
+      "fixture_dir": "../bt-004-add-clamp-feature",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All four clamp tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "nl", "feature", "clamp"],
+      "nl_context": {
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    }
+  ]
+}

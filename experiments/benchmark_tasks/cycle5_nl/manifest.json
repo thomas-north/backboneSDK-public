@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 5 NL — harder whole-fixture discovery slice (4 tasks). All tasks use nl_context with discovery_mode=whole_fixture and empty target_files. Each fixture contains 8 Python files: exactly 2 require edits; 5 are plausible distractor source files; 1 is the test file. This is an increase from Cycle 4 (5 files, 2 distractors) and makes file selection a harder discrimination task. Fixing only one of the two edit-required files leaves at least one test still failing. This is not evidence of general-purpose coding capability.",
+  "tasks": [
+    {
+      "task_id": "c5-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the report builder: mean() in aggregator.py returns the sum instead of the arithmetic mean, and render_row() in renderer.py returns 'value: label' instead of 'label: value'. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c5-001-report-builder",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_mean, test_render_row, test_combined.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle5", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c5-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the user registry: count_active() in registry.py counts all users instead of only active ones, and to_dict() in serializer.py omits the 'active' field from the output dict. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c5-002-user-registry",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_count_active, test_serializer_includes_active_true, test_serializer_includes_active_false.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle5", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c5-003",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the task scheduler: next_due() in scheduler.py returns the task with the latest due value instead of the soonest, and rank() in priority.py sorts tasks by due timestamp instead of by priority value. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c5-003-task-scheduler",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_next_due_returns_soonest, test_rank_by_priority, test_rank_two_tasks.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle5", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c5-004",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix two independent bugs in the metric tracker: delta() in tracker.py subtracts in the wrong direction (returns old - new instead of new - old), and is_breached() in threshold.py uses < instead of > so it flags values below the limit instead of above it. Both files must be corrected for all tests to pass.",
+      "fixture_dir": "../bt-c5-004-metric-tracker",
+      "entry_files": [],
+      "expected_outcome": "All three pytest tests pass: test_delta_positive_change, test_threshold_breached, test_threshold_not_breached.",
+      "verifier_commands": [
+        "python -m pytest tests/ -q"
+      ],
+      "workflow": "code_patch",
+      "tags": ["cycle5", "nl", "whole_fixture", "bugfix", "multi-file"],
+      "nl_context": {
+        "discovery_mode": "whole_fixture",
+        "target_files": [],
+        "constraints": []
+      }
+    }
+  ]
+}

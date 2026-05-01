@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "description": "BackboneSDK Benchmark Cycle 1 — smoke slice (3 bounded tasks). Each task carries caller-supplied edits matching the code_patch v0 contract so it can run under --full without a live model.",
+  "tasks": [
+    {
+      "task_id": "c1-001",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix the off-by-one error in list_sum() that skips the last element.",
+      "fixture_dir": "bt-001-list-sum-bugfix",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All three pytest tests pass: single, multiple, empty.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "pytest", "off-by-one"],
+      "bounded_context": {
+        "edits": [
+          {
+            "path": "src/math_utils.py",
+            "content": "\"\"\"Utility math functions.\"\"\"\n\n\ndef list_sum(numbers: list[int]) -> int:\n    \"\"\"Return the sum of a list of integers.\"\"\"\n    total = 0\n    for i in range(len(numbers)):\n        total += numbers[i]\n    return total\n"
+          }
+        ],
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c1-002",
+      "bucket": "failing_test_bugfix",
+      "description": "Fix reverse_words() which reverses characters instead of word order.",
+      "fixture_dir": "bt-002-string-reverse-bugfix",
+      "entry_files": ["src/string_utils.py"],
+      "expected_outcome": "All three pytest tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "pytest", "string"],
+      "bounded_context": {
+        "edits": [
+          {
+            "path": "src/string_utils.py",
+            "content": "\"\"\"String utility functions.\"\"\"\n\n\ndef reverse_words(sentence: str) -> str:\n    \"\"\"Return sentence with word order reversed.\"\"\"\n    return \" \".join(reversed(sentence.split()))\n"
+          }
+        ],
+        "target_files": ["src/string_utils.py"],
+        "constraints": []
+      }
+    },
+    {
+      "task_id": "c1-003",
+      "bucket": "small_feature_addition",
+      "description": "Implement clamp(value, lo, hi) which currently raises NotImplementedError.",
+      "fixture_dir": "bt-004-add-clamp-feature",
+      "entry_files": ["src/math_utils.py"],
+      "expected_outcome": "All four clamp tests pass.",
+      "verifier_commands": ["python -m pytest tests/ -q"],
+      "workflow": "code_patch",
+      "tags": ["cycle1", "smoke", "feature", "clamp"],
+      "bounded_context": {
+        "edits": [
+          {
+            "path": "src/math_utils.py",
+            "content": "\"\"\"Math utility functions.\"\"\"\n\n\ndef clamp(value: float, lo: float, hi: float) -> float:\n    \"\"\"Return value clamped to [lo, hi].\"\"\"\n    return max(lo, min(hi, value))\n"
+          }
+        ],
+        "target_files": ["src/math_utils.py"],
+        "constraints": []
+      }
+    }
+  ]
+}
